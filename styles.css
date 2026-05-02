@@ -1,0 +1,180 @@
+/* Custom Styles for Usman's Portfolio - Modern Dark Theme */
+/* Imports the Inter font from Google Fonts with selected weights */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+/* Root variables: global theme colors for easy reuse & consistency */
+:root {
+    --bg-dark: #0a192f;                 /* Main dark background color */
+    --bg-card: rgba(17, 34, 64, 0.7);    /* Semi-transparent card background (glass effect) */
+    --text-primary: #ccd6f6;            /* Main text color (soft white/blue) */
+    --text-secondary: #8892b0;          /* Muted text for descriptions */
+    --accent: #64ffda;                  /* Highlight / accent color (mint) */
+    --accent-glow: rgba(100, 255, 218, 0.1); /* Soft glow effect for hover states */
+}
+
+/* Global body styling */
+body {
+    font-family: 'Inter', sans-serif;   /* Sets clean modern font */
+    background-color: var(--bg-dark);   /* Applies dark theme background */
+    color: var(--text-primary);         /* Default text color */
+    line-height: 1.6;                   /* Improves readability */
+    background-image: radial-gradient(
+        circle at 10% 20%, 
+        rgba(29, 53, 87, 0.4) 0%, 
+        transparent 20%
+    ); /* Adds subtle ambient background glow */
+}
+
+/* --- Navigation Bar --- */
+.navbar {
+    background-color: rgba(10, 25, 47, 0.85) !important; /* Semi-transparent navbar */
+    backdrop-filter: blur(10px);         /* Glass blur effect */
+    border-bottom: 1px solid rgba(100, 255, 218, 0.1); /* Soft accent border */
+}
+
+/* Brand / Logo text */
+.navbar-brand {
+    color: var(--accent) !important;     /* Accent color branding */
+    font-weight: 700;                    /* Bold logo text */
+    letter-spacing: 1px;                 /* Adds spacing for elegance */
+}
+
+/* Navigation links */
+.nav-link {
+    color: var(--text-secondary) !important; /* Muted default link color */
+    transition: color 0.3s ease;             /* Smooth hover animation */
+}
+
+/* Active & hover nav link state */
+.nav-link.active, .nav-link:hover {
+    color: var(--accent) !important;     /* Highlights active section */
+}
+
+/* --- Cards & Glassmorphism --- */
+.card {
+    background-color: var(--bg-card);    /* Glass-style background */
+    border: 1px solid rgba(255, 255, 255, 0.05); /* Soft border */
+    backdrop-filter: blur(5px);          /* Frosted glass effect */
+    border-radius: 12px;                 /* Rounded modern corners */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Hover animation */
+    overflow: hidden;                    /* Prevents content overflow */
+}
+
+/* Card hover animation */
+.card:hover {
+    transform: translateY(-7px);         /* Floating effect */
+    box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7); /* Depth shadow */
+    border-color: var(--accent);         /* Accent outline on hover */
+}
+
+/* Card title text */
+.card-title {
+    color: var(--text-primary);          /* Strong readable title */
+    font-weight: 600;                    /* Semi-bold */
+}
+
+/* Card description text */
+.card-text {
+    color: var(--text-secondary) !important; /* Subtle secondary text */
+}
+
+/* --- Typography & Text Utilities --- */
+h1, h2, h3, h4, h5 {
+    color: var(--text-primary);          /* Headings stand out */
+    font-weight: 700;                    /* Bold hierarchy */
+}
+
+/* Muted text helper class */
+.text-muted {
+    color: var(--text-secondary) !important;
+}
+
+/* Accent text helper class */
+.text-primary {
+    color: var(--accent) !important;
+}
+
+/* --- Buttons --- */
+.btn-primary {
+    background-color: transparent;       /* Minimal ghost button */
+    border: 1px solid var(--accent);     /* Accent outline */
+    color: var(--accent);                /* Accent text */
+    padding: 0.75rem 1.5rem;             /* Comfortable click area */
+    transition: all 0.3s ease;           /* Smooth interaction */
+}
+
+/* Primary button hover */
+.btn-primary:hover {
+    background-color: var(--accent-glow); /* Soft glow on hover */
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Secondary / outline buttons */
+.btn-secondary, .btn-outline-dark {
+    background-color: transparent;       /* Keeps clean look */
+    border: 1px solid var(--text-secondary);
+    color: var(--text-secondary);
+}
+
+/* Hover state for secondary buttons */
+.btn-secondary:hover, .btn-outline-dark:hover {
+    background-color: rgba(136, 146, 176, 0.1); /* Subtle fill */
+    color: var(--text-primary);
+    border-color: var(--text-primary);
+}
+
+/* --- Badges & Skill Pills --- */
+.badge {
+    font-size: 0.9rem;                   /* Balanced size */
+    font-weight: 500;                    /* Medium emphasis */
+    padding: 10px 15px;                  /* Pill-like spacing */
+    letter-spacing: 0.5px;               /* Clean tech vibe */
+}
+
+/* --- Tables --- */
+.table-container {
+    background-color: var(--bg-card);    /* Glass table background */
+    backdrop-filter: blur(5px);          /* Glass blur */
+    border-radius: 12px;                 /* Smooth corners */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    overflow: hidden;                    /* Keeps rounded edges intact */
+    padding: 1rem;
+}
+
+/* Bootstrap table overrides */
+.table {
+    margin-bottom: 0;                    /* Removes extra spacing */
+    --bs-table-bg: transparent;          /* Removes default white bg */
+    --bs-table-color: var(--text-secondary);
+    --bs-table-border-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Table header styling */
+.table th {
+    color: var(--accent);                /* Accent header text */
+    font-weight: 600;
+    border-bottom: 1px solid var(--accent);
+    padding: 1.2rem 1rem;
+    text-transform: uppercase;           /* Tech-style headers */
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+/* Table body cells */
+.table td {
+    padding: 1.2rem 1rem;
+    vertical-align: middle;              /* Vertical alignment */
+}
+
+/* Hover effect for table rows */
+.table-hover tbody tr:hover td {
+    color: var(--text-primary);
+    background-color: rgba(100, 255, 218, 0.05); /* Subtle row glow */
+}
+
+/* --- Profile / Circular Images --- */
+.rounded-circle {
+    border: 2px solid var(--accent);     /* Accent border */
+    padding: 5px;                        /* Spacing inside border */
+}
